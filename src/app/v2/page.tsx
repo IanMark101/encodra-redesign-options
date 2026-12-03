@@ -1,18 +1,13 @@
-import { ArrowRight, Check, Clock, Envelope, Plus, Ticket } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Envelope, Plus, Ticket } from "@phosphor-icons/react/dist/ssr";
 import { CombField } from "@/components/v2/CombField";
+import { ContainerScroll } from "@/components/v2/ContainerScroll";
 import { V2Header } from "@/components/v2/V2Header";
 import { VersionSwitch } from "@/components/VersionSwitch";
 import { Motion } from "@/components/motion/Motion";
 import { Practice } from "@/components/practice/Practice";
-import { complan, faqs, links, peso, taskTypes, wallets } from "@/components/site";
+import { complan, faqs, links, linksV2, peso, taskTypes, wallets } from "@/components/site";
 
 const h2 = "font-bric text-[2.1rem] font-bold leading-[1.05] tracking-[-0.025em] sm:text-5xl";
-
-const sheetRows = [
-  ...taskTypes.map((t) => t.name),
-  `Direct referrals, ${peso(complan.referralBonus)} each`,
-  "Daily invite goals",
-];
 
 const steps = [
   {
@@ -54,86 +49,70 @@ export default function V2Home() {
 
       <main id="main">
         {/* HERO */}
-        <section id="top" className="ruled overflow-x-clip border-b border-[var(--rule)]">
-          <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:pb-24 lg:pt-20 xl:grid-cols-[1.25fr_0.75fr]">
-            <div>
-              <p data-hero="1" className="flex items-center gap-2 text-[15px] font-medium text-[var(--muted)]">
-                <Ticket size={20} className="text-[var(--red)]" aria-hidden />
-                Invite-only, made for Filipino members
-              </p>
-              <h1 className="font-bric mt-6 text-[2.7rem] font-extrabold leading-[1.12] tracking-[-0.035em] sm:text-[4.2rem] lg:text-[4.8rem]">
-                <span className="sr-only">Work smart. Earn online from your phone.</span>
-                <span aria-hidden data-hero="2" data-split="hero" className="block">
-                  Work smart.
-                </span>
-                <span aria-hidden data-hero="3" className="my-2 block text-[0.74em] sm:text-[1em]">
-                  <CombField text="EARN ONLINE" startDelay={1100} />
-                </span>
-                <span aria-hidden data-hero="4" data-split="hero" className="block">
-                  from your phone.
-                </span>
-              </h1>
-              <p data-hero="5" className="mt-7 max-w-lg text-lg leading-relaxed text-[var(--muted)]">
-                Solve quick encoding tasks, invite friends, and cash out every day to GCash, Maya, GoTyme, or MariBank.
-              </p>
-              <div data-hero="6" data-hero-stagger className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={links.register}
-                  className="press group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[var(--red)] px-8 text-base font-semibold text-white hover:bg-[var(--red-deep)]"
-                >
-                  Register with your code
-                  <ArrowRight size={18} weight="bold" className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </a>
-                <a
-                  href="#practice"
-                  className="press inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--ink)] px-8 text-base font-semibold hover:bg-[var(--ink)] hover:text-white"
-                >
-                  Try a free task
-                </a>
-              </div>
-            </div>
+        <section id="top" className="ruled overflow-x-clip">
+          <div className="mx-auto max-w-[1100px] px-5 pt-14 text-center sm:px-8 sm:pt-20">
+            <p data-hero="1" className="inline-flex items-center gap-2 text-[15px] font-medium text-[var(--muted)]">
+              <Ticket size={20} className="text-[var(--red)]" aria-hidden />
+              Invite-only, made for Filipino members
+            </p>
+            <p data-hero="2" className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+              Solve quick encoding tasks, invite friends, and cash out every day to GCash, Maya, GoTyme, or MariBank.
+            </p>
+            {/* Headline sits behind the screen; it lifts away as the screen flattens */}
+            <h1
+              data-cs-title
+              className="font-bric mt-6 text-[2.7rem] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[4.2rem] lg:text-[5.4rem]"
+            >
+              <span className="sr-only">Work smart. Earn online from your phone.</span>
+              <span aria-hidden data-hero="3" data-split="hero" className="block">
+                Work smart.
+              </span>
+              <span aria-hidden data-hero="4" className="my-2 block text-[0.74em] sm:text-[1em]">
+                <CombField text="EARN ONLINE" startDelay={1100} />
+              </span>
+              <span aria-hidden data-hero="5" data-split="hero" className="block">
+                from your phone.
+              </span>
+            </h1>
+          </div>
 
-            {/* Earning sheet */}
-            <aside data-hero="7" data-hero-x="70" data-hero-rotate="5" aria-labelledby="earn-sheet" className="relative w-full max-w-md">
-              <div className="absolute -right-2 -top-2 h-full w-full rotate-[2.5deg] rounded-2xl border border-[var(--rule)] bg-[var(--sheet)]" aria-hidden />
-              <div className="relative rounded-2xl border border-[var(--rule)] bg-[var(--sheet)] p-6 shadow-[0_24px_50px_-28px_rgba(14,20,48,0.45)] sm:p-7">
-                <div className="flex items-start justify-between gap-4 border-b-2 border-[var(--ink)] pb-4">
-                  <div>
-                    <h2 id="earn-sheet" className="font-bric text-xl font-bold">
-                      Earning sheet
-                    </h2>
-                    <p className="text-sm text-[var(--muted)]">What members earn from</p>
-                  </div>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={links.logoMark} alt="" width={36} height={36} style={{ width: 36, height: 36 }} />
-                </div>
-                <ul className="mt-2">
-                  {sheetRows.map((t, i) => (
-                    <li key={t} className="flex items-center gap-3 border-b border-dashed border-[var(--rule)] py-3 last:border-b-0">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-[5px] border-2 border-[var(--red)]" aria-hidden>
-                        <span data-pop data-delay={1.9 + i * 0.22} className="grid size-full place-items-center bg-[var(--red)] text-white">
-                          <Check size={14} weight="bold" />
-                        </span>
-                      </span>
-                      <span className="font-medium">{t}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 flex items-center gap-2 rounded-xl bg-[var(--paper)] px-4 py-3 text-sm text-[var(--muted)] tabular-nums">
-                  <Clock size={18} className="shrink-0 text-[var(--red)]" aria-hidden />
-                  Payouts every day, {complan.payoutWindow}
-                </p>
-              </div>
-            </aside>
+          {/* The member dashboard: in front of the headline, tilting into view then scrolling inside the screen */}
+          <div className="relative z-10 -mt-3 sm:-mt-5 lg:-mt-7">
+            <ContainerScroll
+              src="/screens/dashboard-desktop.webp"
+              alt="Encodra member dashboard showing total balance, the three wallets, encoding tasks, the daily invite goal tiers, and a referral link with QR code"
+              width={1195}
+              height={1515}
+              titleSelector="[data-cs-title]"
+            />
+          </div>
+
+          <div data-reveal className="flex flex-col items-center gap-5 px-5 pb-16 pt-12 text-center sm:pb-20">
+            <p className="text-[var(--muted)]">That&apos;s the member dashboard. Get yours with an activation code.</p>
+            <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+              <a
+                href={linksV2.register}
+                className="press group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[var(--red)] px-8 text-base font-semibold text-white hover:bg-[var(--red-deep)]"
+              >
+                Register with your code
+                <ArrowRight size={18} weight="bold" className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </a>
+              <a
+                href="#practice"
+                className="press inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--ink)] px-8 text-base font-semibold hover:bg-[var(--ink)] hover:text-white"
+              >
+                Try a free task
+              </a>
+            </div>
           </div>
 
           {/* Stats row, like the totals line of a form */}
-          <dl data-stagger className="mx-auto grid max-w-[1200px] grid-cols-2 border-t border-[var(--rule)] md:grid-cols-4">
+          <dl data-stagger className="mx-auto grid max-w-[1200px] grid-cols-2 border-y border-[var(--rule)] md:grid-cols-4">
             {[
               [complan.members, "members"],
               [`~${complan.phoneShare}`, "join from their phones"],
               [peso(complan.referralBonus), "per direct referral"],
-              ["4", "payout partners"],
+              ["Daily", `payouts, ${complan.payoutWindow}`],
             ].map(([v, k]) => (
               <div key={k} className="border-[var(--rule)] px-5 py-7 odd:border-r sm:px-8 md:border-r md:last:border-r-0">
                 <dt className="sr-only">{k}</dt>
@@ -395,7 +374,7 @@ export default function V2Home() {
             </p>
             <a
               data-reveal
-              href={links.register}
+              href={linksV2.register}
               className="press inline-flex h-14 shrink-0 items-center gap-2 rounded-full bg-[var(--red)] px-8 font-semibold hover:bg-[var(--red-deep)]"
             >
               Register now

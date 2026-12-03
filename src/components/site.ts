@@ -98,3 +98,6 @@ export const faqs = [
     a: "Log in with your username as usual. If your account came from the old system, you'll be asked to confirm your registered mobile number and set a new password once.",
   },
 ];
+
+/** Version 2 keeps visitors inside its own design for log in / register. */
+export const linksV2 = { ...links, login: "/v2/auth", register: "/v2/auth?tab=register" };

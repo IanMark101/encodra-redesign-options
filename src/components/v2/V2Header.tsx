@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
-import { links } from "../site";
+import { links, linksV2 } from "../site";
 
 const nav = [
   { label: "Ways to earn", href: "#earn" },
@@ -44,10 +44,10 @@ export function V2Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={links.login} className="hidden h-11 items-center px-3 text-[15px] font-medium sm:flex hover:text-[var(--red)]">
+          <a href={linksV2.login} className="hidden h-11 items-center px-3 text-[15px] font-medium sm:flex hover:text-[var(--red)]">
             Log in
           </a>
-          <a href={links.register} className="press hidden h-11 items-center rounded-full bg-[var(--ink)] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--red)] sm:flex">
+          <a href={linksV2.register} className="press hidden h-11 items-center rounded-full bg-[var(--ink)] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--red)] sm:flex">
             Register
           </a>
           <button
@@ -74,10 +74,10 @@ export function V2Header() {
             ))}
           </ul>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:hidden">
-            <a href={links.login} className="flex h-12 items-center justify-center rounded-full border border-[var(--rule)] bg-[var(--sheet)] font-medium">
+            <a href={linksV2.login} className="flex h-12 items-center justify-center rounded-full border border-[var(--rule)] bg-[var(--sheet)] font-medium">
               Log in
             </a>
-            <a href={links.register} className="flex h-12 items-center justify-center rounded-full bg-[var(--ink)] font-semibold text-white">
+            <a href={linksV2.register} className="flex h-12 items-center justify-center rounded-full bg-[var(--ink)] font-semibold text-white">
               Register
             </a>
           </div>

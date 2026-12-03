@@ -6,6 +6,8 @@ Two redesigned landing pages for Encodra Digital, built with Next.js, Tailwind C
 |-------|--------|
 | `/`   | Version 1 — dark |
 | `/v2` | Version 2 — light |
+| `/auth` | Log in / register, Version 1 style |
+| `/v2/auth` | Log in / register, Version 2 style |
 
 A floating switch at the bottom of each page jumps between the two.
 
