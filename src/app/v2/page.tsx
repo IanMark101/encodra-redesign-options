@@ -1,4 +1,4 @@
-import { ArrowRight, Envelope, Plus, Ticket } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Envelope, Plus } from "@phosphor-icons/react/dist/ssr";
 import { CombField } from "@/components/v2/CombField";
 import { ContainerScroll } from "@/components/v2/ContainerScroll";
 import { V2Header } from "@/components/v2/V2Header";
@@ -50,18 +50,11 @@ export default function V2Home() {
       <main id="main">
         {/* HERO */}
         <section id="top" className="ruled overflow-x-clip">
-          <div className="mx-auto max-w-[1100px] px-5 pt-14 text-center sm:px-8 sm:pt-20">
-            <p data-hero="1" className="inline-flex items-center gap-2 text-[15px] font-medium text-[var(--muted)]">
-              <Ticket size={20} className="text-[var(--red)]" aria-hidden />
-              Invite-only, made for Filipino members
-            </p>
-            <p data-hero="2" className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
-              Solve quick encoding tasks, invite friends, and cash out every day to GCash, Maya, GoTyme, or MariBank.
-            </p>
+          <div className="mx-auto max-w-[1100px] px-5 pt-8 text-center sm:px-8 sm:pt-10">
             {/* Headline sits behind the screen; it lifts away as the screen flattens */}
             <h1
               data-cs-title
-              className="font-bric mt-6 text-[2.7rem] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[4.2rem] lg:text-[5.4rem]"
+              className="font-bric text-[2.7rem] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[4.2rem] lg:text-[5.4rem]"
             >
               <span className="sr-only">Work smart. Earn online from your phone.</span>
               <span aria-hidden data-hero="3" data-split="hero" className="block">

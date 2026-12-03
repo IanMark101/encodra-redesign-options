@@ -55,7 +55,7 @@ export function ContainerScroll({
 
           // 1. Flatten from the very first scroll until the screen reaches the top.
           //    Fully tilted on load, so its top edge sits in front of the headline.
-          const flatten = { trigger: card.current, start: 0, end: "top 92px", scrub: true };
+          const flatten = { trigger: card.current, start: 0, end: "top 80px", scrub: true };
           gsap.fromTo(
             card.current,
             { rotateX: mobile ? 16 : 26, scale: mobile ? 0.95 : 0.92 },
@@ -77,7 +77,7 @@ export function ContainerScroll({
               ease: "none",
               scrollTrigger: {
                 trigger: card.current,
-                start: "top 92px",
+                start: "top 80px",
                 end: () => `+=${Math.max(1, travel() * 1.15)}`,
                 pin: root.current,
                 scrub: 0.6,
@@ -100,16 +100,22 @@ export function ContainerScroll({
 
   return (
     <div ref={root} className="relative px-3 sm:px-6" style={{ perspective: "1100px" }}>
+      {/*
+        Tablet body. Phones: portrait tablet (4:5 screen). md+: landscape tablet (3:2 screen),
+        sized from the viewport height so the whole device fits when it pins below the header.
+      */}
       <div
         ref={card}
-        className="mx-auto max-w-[1040px] rounded-[26px] border-4 border-[#3a3f4b] bg-[#20242c] p-2 shadow-[0_0_#0000004d,0_9px_20px_#0000004a,0_37px_37px_#00000042,0_84px_50px_#00000026,0_149px_60px_#0000000a] will-change-transform sm:rounded-[34px] sm:p-4"
+        className="relative mx-auto w-full rounded-[30px] border-[3px] border-[#3a3f4b] bg-[#1b1e25] p-3 shadow-[0_0_#0000004d,0_9px_20px_#0000004a,0_37px_37px_#00000042,0_84px_50px_#00000026,0_149px_60px_#0000000a] will-change-transform md:w-[min(1180px,94vw,calc((100dvh-110px)*1.5))] md:rounded-[44px] md:p-[22px]"
         style={{ transformOrigin: "50% 0%" }}
       >
+        {/* front camera */}
+        <span className="absolute left-1/2 top-[5px] size-1.5 -translate-x-1/2 rounded-full bg-[#3a3f4b] md:top-[8px] md:size-2" aria-hidden />
         <div
           ref={screen}
           tabIndex={0}
           aria-label="Encodra member dashboard preview. Scroll to see more."
-          className="relative max-h-[min(64vh,600px)] overflow-y-auto overscroll-contain rounded-[18px] bg-[#f6f6f6] sm:rounded-[22px]"
+          className="relative aspect-[4/5] overflow-y-auto overscroll-contain rounded-[20px] bg-[#f6f6f6] md:aspect-[3/2] md:rounded-[24px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
